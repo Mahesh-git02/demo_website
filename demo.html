@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahesh School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+  :root {
+    --primary:#1a3a5c; --primary-light:#2d6a9f; --accent:#e8a020; --accent-light:#f5c842;
+    --bg:#f9f7f4; --white:#fff; --text:#1e2a35; --text-muted:#6b7a8d; --border:#e0dcd5;
+    --shadow:0 4px 24px rgba(26,58,92,.10); --shadow-lg:0 12px 48px rgba(26,58,92,.18);
+    --radius:16px; --nav-h:68px;
+    --font-d:'Playfair Display',Georgia,serif; --font-b:'DM Sans',sans-serif;
+    --navy:#0a1628; --royal:#1a3a6e; --gold:#c9a227; --gold-light:#f0c040;
+    --cream:#fdf8ee; --success:#27ae60; --danger:#e74c3c; --warning:#f39c12; --info:#2980b9;
+    --sidebar-w:260px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font-b);background:var(--bg);color:var(--text)}
+
+  /* NAVBAR */
+  .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--white);border-bottom:2px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:1000;box-shadow:0 2px 16px rgba(26,58,92,.08);transition:box-shadow .3s}
+  .navbar.scrolled{box-shadow:0 4px 24px rgba(26,58,92,.15)}
+  .nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+  .logo-icon{font-size:28px}
+  .logo-text{font-family:var(--font-d);font-size:22px;font-weight:700;color:var(--primary);letter-spacing:-.5px}
+  .nav-links{display:flex;list-style:none;gap:2px;align-items:center}
+  .nav-link{text-decoration:none;color:var(--text-muted);font-weight:500;font-size:14px;padding:7px 12px;border-radius:8px;transition:all .2s;position:relative}
+  .nav-link:hover{color:var(--primary);background:rgba(26,58,92,.06)}
+  .nav-link.active{color:var(--primary);background:rgba(26,58,92,.08);font-weight:600}
+  .nav-link.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:18px;height:3px;background:var(--accent);border-radius:2px}
+  .nav-erp{background:var(--primary);color:#fff!important;border-radius:8px;padding:7px 14px!important;font-weight:600!important;font-size:13px!important;transition:background .2s!important}
+  .nav-erp:hover{background:var(--primary-light)!important;color:#fff!important}
+  .nav-erp.active::after{display:none}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .hamburger span{display:block;width:24px;height:2.5px;background:var(--primary);border-radius:2px;transition:all .3s}
+
+  /* SITE / ERP TOGGLE */
+  #site-view{display:block}
+  #erp-view{display:none}
+  section[id]{scroll-margin-top:var(--nav-h)}
+
+  /* HERO */
+  .hero{position:relative;background:linear-gradient(135deg,var(--primary) 0%,#0f2947 60%,#1a3a5c 100%);padding:100px 40px 70px;overflow:hidden;text-align:center;min-height:calc(100vh - var(--nav-h));display:flex;flex-direction:column;justify-content:center}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(232,160,32,.18) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(45,106,159,.3) 0%,transparent 50%);pointer-events:none}
+  .hero-content{position:relative;z-index:1;max-width:720px;margin:0 auto}
+  .hero-tagline{font-size:15px;color:var(--accent-light);letter-spacing:3px;text-transform:uppercase;font-weight:500;margin-bottom:14px}
+  .hero-title{font-family:var(--font-d);font-size:clamp(44px,8vw,80px);font-weight:900;color:#fff;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+  .hero-sub{font-size:18px;color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 36px;line-height:1.6}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:var(--primary);border:none;padding:14px 32px;border-radius:50px;font-family:var(--font-b);font-size:15px;font-weight:600;cursor:pointer;transition:all .25s;box-shadow:0 4px 16px rgba(232,160,32,.4)}
+  .btn-primary:hover{background:var(--accent-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,160,32,.5)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);padding:14px 32px;border-radius:50px;font-family:var(--font-b);font-size:15px;font-weight:600;cursor:pointer;transition:all .25s}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  .hero-stats{display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap;position:relative;z-index:1}
+  .stat{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .stat-num{font-family:var(--font-d);font-size:36px;font-weight:700;color:var(--accent-light);line-height:1}
+  .stat-label{font-size:13px;color:rgba(255,255,255,.65);text-align:center;font-weight:500}
+  .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;max-width:1100px;margin:0 auto;padding:60px 40px 80px}
+  .highlight-card{background:#fff;border-radius:var(--radius);padding:36px 28px;box-shadow:var(--shadow);text-align:center;border:1px solid var(--border);transition:transform .25s,box-shadow .25s}
+  .highlight-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .hc-icon{font-size:42px;margin-bottom:14px}
+  .highlight-card h3{font-family:var(--font-d);font-size:20px;color:var(--primary);margin-bottom:10px}
+  .highlight-card p{font-size:14.5px;color:var(--text-muted);line-height:1.65}
+
+  /* PAGE HEADER */
+  .page-header{text-align:center;padding:80px 40px 44px;background:linear-gradient(180deg,rgba(26,58,92,.04) 0%,transparent 100%)}
+  .page-title{font-family:var(--font-d);font-size:clamp(32px,5vw,52px);font-weight:900;color:var(--primary);letter-spacing:-1.5px;position:relative;display:inline-block}
+  .page-title::after{content:'';display:block;width:60px;height:4px;background:var(--accent);border-radius:2px;margin:10px auto 0}
+  .page-sub{margin-top:10px;font-size:16px;color:var(--text-muted)}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;padding:0 40px 80px}
+  .about-text h3{font-family:var(--font-d);font-size:22px;color:var(--primary);margin:28px 0 10px}
+  .about-text h3:first-child{margin-top:0}
+  .about-text p{font-size:15px;color:var(--text-muted);line-height:1.75;margin-bottom:10px}
+  .about-values h3{font-family:var(--font-d);font-size:22px;color:var(--primary);margin-bottom:20px}
+  .value-item{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:14px;border:1px solid var(--border);transition:box-shadow .2s}
+  .value-item:hover{box-shadow:var(--shadow)}
+  .value-item>span{font-size:24px;margin-top:2px}
+  .value-item strong{font-size:15px;color:var(--primary);display:block;margin-bottom:2px}
+  .value-item p{font-size:13.5px;color:var(--text-muted)}
+
+  /* FACILITIES */
+  .facilities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto;padding:0 40px 80px}
+  .facility-card{background:#fff;border-radius:var(--radius);padding:32px 24px;border:1px solid var(--border);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .facility-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:0;transition:opacity .3s}
+  .facility-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .facility-card:hover::before{opacity:1}
+  .fc-icon{font-size:38px;margin-bottom:14px}
+  .facility-card h3{font-family:var(--font-d);font-size:19px;color:var(--primary);margin-bottom:8px}
+  .facility-card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+
+  /* GALLERY */
+  .gallery-filter{display:flex;gap:10px;justify-content:center;padding:0 40px 32px;flex-wrap:wrap}
+  .filter-btn{background:#fff;border:2px solid var(--border);color:var(--text-muted);padding:9px 22px;border-radius:50px;font-family:var(--font-b);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s}
+  .filter-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .filter-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:0 40px 80px}
+  .gallery-item{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .3s}
+  .gallery-item.hidden{display:none}
+  .gallery-item:hover{transform:scale(1.03);box-shadow:var(--shadow-lg)}
+  .gallery-img{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;color:#fff;gap:10px;position:relative}
+  .gallery-img span{font-size:14px;font-weight:600;letter-spacing:.5px;background:rgba(0,0,0,.25);padding:4px 14px;border-radius:20px;backdrop-filter:blur(4px)}
+
+  /* ADMISSIONS */
+  .admissions-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;padding:0 40px 80px}
+  .admission-info h3{font-family:var(--font-d);font-size:22px;color:var(--primary);margin-bottom:24px}
+  .steps{display:flex;flex-direction:column;gap:16px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step-num{min-width:36px;height:36px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+  .step strong{display:block;font-size:15px;color:var(--text);margin-bottom:2px}
+  .step p{font-size:13.5px;color:var(--text-muted);line-height:1.5}
+  .fees-box{margin-top:36px;background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--border)}
+  .fees-box h4{font-family:var(--font-d);font-size:18px;color:var(--primary);margin-bottom:18px}
+  .fee-table{width:100%;border-collapse:collapse}
+  .fee-table th,.fee-table td{padding:10px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--border)}
+  .fee-table th{background:rgba(26,58,92,.06);color:var(--primary);font-weight:600}
+  .fee-table tr:last-child td{border-bottom:none}
+  .admission-form-box h3{font-family:var(--font-d);font-size:22px;color:var(--primary);margin-bottom:24px}
+  .enquiry-form,.contact-form{display:flex;flex-direction:column;gap:14px}
+  .form-input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font-b);font-size:14.5px;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s;outline:none}
+  .form-input:focus{border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(45,106,159,.12)}
+  textarea.form-input{resize:vertical}
+  .form-success{color:#1d6b3e;background:#dcf5e7;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:500;margin-top:8px;animation:fadeIn .4s}
+
+  /* STAFF */
+  .staff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;max-width:1100px;margin:0 auto;padding:0 40px 80px}
+  .staff-card{background:#fff;border-radius:var(--radius);padding:32px 24px;text-align:center;border:1px solid var(--border);transition:transform .25s,box-shadow .25s}
+  .staff-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+  .staff-card.principal{background:linear-gradient(135deg,var(--primary) 0%,#0f2947 100%);color:#fff;border-color:transparent}
+  .staff-avatar{font-size:52px;margin-bottom:14px;width:80px;height:80px;border-radius:50%;background:rgba(26,58,92,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .staff-card.principal .staff-avatar{background:rgba(255,255,255,.15)}
+  .staff-card h3{font-family:var(--font-d);font-size:18px;margin-bottom:4px;color:var(--primary)}
+  .staff-card.principal h3{color:#fff}
+  .staff-role{display:inline-block;background:rgba(26,58,92,.08);color:var(--primary-light);font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px;margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase}
+  .staff-card.principal .staff-role{background:rgba(232,160,32,.25);color:var(--accent-light)}
+  .staff-card p{font-size:13.5px;color:var(--text-muted);line-height:1.55}
+  .staff-card.principal p{color:rgba(255,255,255,.75)}
+
+  /* CONTACT */
+  .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;padding:0 40px 80px}
+  .contact-card{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+  .contact-card>span{font-size:24px;margin-top:2px}
+  .contact-card strong{display:block;font-size:15px;color:var(--primary);margin-bottom:4px}
+  .contact-card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+  .map-placeholder{background:linear-gradient(135deg,#e8f0f7 0%,#d5e8f5 100%);border-radius:var(--radius);height:180px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);margin-top:8px}
+  .map-inner{text-align:center;color:var(--primary);font-family:var(--font-d);font-weight:700;font-size:18px;line-height:1.6;opacity:.7}
+  .map-inner::before{content:'🗺️';display:block;font-size:40px;margin-bottom:8px}
+  .contact-form-box h3{font-family:var(--font-d);font-size:22px;color:var(--primary);margin-bottom:24px}
+
+  /* FOOTER */
+  .footer{background:var(--primary);color:#fff;padding:60px 40px 0}
+  .footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;max-width:1100px;margin:0 auto;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .footer-brand .logo-text{color:#fff}
+  .footer-brand p{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6);line-height:1.7}
+  .footer-links h4,.footer-contact h4{font-family:var(--font-d);font-size:17px;color:var(--accent-light);margin-bottom:16px}
+  .footer-links a{display:block;color:rgba(255,255,255,.7);text-decoration:none;font-size:14px;margin-bottom:8px;transition:color .2s}
+  .footer-links a:hover{color:var(--accent-light)}
+  .footer-contact p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:8px}
+  .footer-bottom{text-align:center;padding:20px;font-size:13px;color:rgba(255,255,255,.4)}
+  .section-sep{width:100%;height:1px;background:var(--border);max-width:1100px;margin:0 auto}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ===== ERP STYLES ===== */
+  #erp-view{position:fixed;inset:0;background:var(--cream);z-index:900;overflow:hidden;display:flex;flex-direction:column}
+  #erp-topbar{height:64px;background:#fff;border-bottom:1px solid #e8e0d0;display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:0 2px 8px rgba(0,0,0,.05);flex-shrink:0}
+  .erp-title-area{display:flex;align-items:center;gap:10px}
+  .erp-page-title{font-family:'Playfair Display';font-size:20px;font-weight:700;color:var(--navy)}
+  .back-btn{display:flex;align-items:center;gap:6px;background:var(--cream);border:1px solid var(--border);padding:7px 14px;border-radius:8px;cursor:pointer;font-family:var(--font-b);font-size:13px;font-weight:600;color:var(--primary);transition:all .2s}
+  .back-btn:hover{background:var(--primary);color:#fff}
+  #erp-body{display:flex;flex:1;overflow:hidden}
+  #erp-sidebar{width:var(--sidebar-w);background:var(--navy);color:#fff;flex-shrink:0;overflow-y:auto;transition:.3s}
+  .school-brand{padding:24px 20px 16px;border-bottom:1px solid rgba(201,162,39,.2)}
+  .school-logo{width:48px;height:48px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-weight:900;font-size:20px;color:var(--navy);margin-bottom:10px}
+  .school-brand h2{font-family:'Playfair Display';font-size:18px;color:var(--gold)}
+  .school-brand p{font-size:11px;color:#6b7a99;margin-top:2px}
+  .nav-section{padding:12px 0}
+  .nav-label{font-size:10px;font-weight:600;color:#6b7a99;letter-spacing:1.5px;padding:8px 20px 4px;text-transform:uppercase}
+  .erp-nav-item{display:flex;align-items:center;gap:12px;padding:10px 20px;cursor:pointer;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.7);border-left:3px solid transparent;transition:.2s}
+  .erp-nav-item:hover{background:rgba(201,162,39,.1);color:#fff;border-left-color:var(--gold)}
+  .erp-nav-item.active{background:rgba(201,162,39,.15);color:var(--gold);border-left-color:var(--gold)}
+  .erp-nav-item .icon{font-size:17px;width:22px;text-align:center}
+  #erp-main{flex:1;overflow-y:auto;padding:28px}
+  .erp-page{display:none}
+  .erp-page.active{display:block;animation:fadeIn .3s ease}
+  .stat-grid-erp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-bottom:28px}
+  .stat-card-erp{background:#fff;border-radius:16px;padding:22px;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.05);cursor:pointer;transition:.25s}
+  .stat-card-erp:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+  .sc-accent{position:absolute;top:0;right:0;width:80px;height:80px;border-radius:0 16px 0 80px;opacity:.15}
+  .sc-label{font-size:12px;color:#6b7a99;font-weight:500;text-transform:uppercase;letter-spacing:.8px}
+  .sc-value{font-family:'Playfair Display';font-size:34px;font-weight:700;margin:6px 0 2px}
+  .sc-change{font-size:12px;color:var(--success)}
+  .sc-icon{font-size:28px;margin-bottom:10px}
+  .section-hdr-erp{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .section-hdr-erp h3{font-family:'Playfair Display';font-size:18px;color:var(--navy)}
+  .ebtn{padding:9px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans';font-size:13px;font-weight:600;transition:.2s}
+  .ebtn-primary{background:var(--royal);color:#fff}
+  .ebtn-primary:hover{background:var(--navy)}
+  .ebtn-gold{background:var(--gold);color:var(--navy)}
+  .ebtn-gold:hover{background:var(--gold-light)}
+  .ebtn-sm{padding:6px 12px;font-size:12px}
+  .ebtn-danger{background:var(--danger);color:#fff}
+  .ebtn-whatsapp{background:#25d366;color:#fff;display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:6px 12px;border-radius:8px;white-space:nowrap;border:none;cursor:pointer;font-family:'DM Sans';font-weight:600;transition:background .2s}
+  .ebtn-whatsapp:hover{background:#128c4a}
+  .table-wrap-erp{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eee;overflow-x:auto}
+  .table-wrap-erp table{width:100%;border-collapse:collapse;min-width:500px}
+  .table-wrap-erp thead th{background:var(--navy);color:#fff;padding:13px 16px;font-size:12px;font-weight:600;text-align:left;letter-spacing:.6px}
+  .table-wrap-erp tbody tr{border-bottom:1px solid #f0ebe0;transition:.15s}
+  .table-wrap-erp tbody tr:hover{background:#fdf8ee}
+  .table-wrap-erp tbody td{padding:12px 16px;font-size:13.5px}
+  .badge-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+  .pill-green{background:#d4f5e2;color:#1a7a45}
+  .pill-red{background:#fde8e8;color:#b71c1c}
+  .pill-orange{background:#fdebd0;color:#b7601c}
+  .pill-blue{background:#dbeafe;color:#1a4c9e}
+  .form-grid-erp{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .form-group-erp{display:flex;flex-direction:column;gap:6px}
+  .form-group-erp label{font-size:12px;font-weight:600;color:#6b7a99;text-transform:uppercase;letter-spacing:.6px}
+  .form-group-erp input,.form-group-erp select,.form-group-erp textarea{padding:10px 14px;border:1.5px solid #e0d8ca;border-radius:8px;font-family:'DM Sans';font-size:13.5px;background:#fff;color:var(--text);transition:.2s;outline:none}
+  .form-group-erp input:focus,.form-group-erp select:focus,.form-group-erp textarea:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(26,58,110,.08)}
+  .form-card-erp{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:1px solid #eee;margin-bottom:22px}
+  .form-card-erp h4{font-family:'Playfair Display';font-size:16px;color:var(--navy);margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--gold);display:inline-block}
+  .two-col-erp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .notice-list{list-style:none}
+  .notice-list li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #f0ebe0}
+  .notice-list li:last-child{border-bottom:none}
+  .notice-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+  .notice-title{font-size:13.5px;font-weight:500}
+  .notice-date{font-size:11px;color:#6b7a99}
+  .event-cards-erp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .event-card-erp{background:#fff;border-radius:12px;overflow:hidden;border:1px solid #eee;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .event-hdr-erp{height:8px}
+  .event-body-erp{padding:16px}
+  .ev-title{font-weight:700;font-size:14px;margin-bottom:4px}
+  .ev-date{font-size:12px;color:#6b7a99}
+  .ev-desc{font-size:12.5px;margin-top:8px;color:#555}
+  .progress{height:8px;background:#eee;border-radius:20px;overflow:hidden;margin-top:4px}
+  .progress-fill{height:100%;border-radius:20px;transition:.8s}
+  .chart-area{display:flex;align-items:flex-end;gap:10px;height:140px;padding:12px 0 0}
+  .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .bar{width:100%;background:var(--royal);border-radius:6px 6px 0 0;transition:.8s;min-height:4px}
+  .bar-lbl{font-size:11px;color:#6b7a99;font-weight:500}
+  .bar-val{font-size:11px;font-weight:700;color:var(--navy)}
+  .timetable-wrap{overflow-x:auto}
+  .timetable{border-radius:14px;overflow:hidden;border:1px solid #ddd;min-width:700px;width:100%;border-collapse:collapse}
+  .timetable th{background:var(--royal);color:#fff;padding:11px 14px;font-size:12px;font-weight:600;text-align:center}
+  .timetable td{padding:10px 14px;border:1px solid #eee;font-size:12.5px;text-align:center}
+  .tt-period{background:#eef4ff;border-radius:6px;padding:4px 8px;font-weight:600;color:var(--royal);font-size:12px}
+  .tt-break{background:#fff8e1;color:#b7601c;font-weight:600;border-radius:6px;padding:4px 8px;font-size:12px}
+  .receipt{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:24px;max-width:420px}
+  .receipt-hdr{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:14px}
+  .receipt-row{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0}
+  .receipt-row.total{font-weight:700;border-top:1px solid #eee;margin-top:8px;padding-top:8px;font-size:15px}
+
+  /* ERP login */
+  #erp-login{display:flex;align-items:center;justify-content:center;flex:1;background:linear-gradient(135deg,var(--navy) 0%,var(--royal) 60%,#2a5298 100%)}
+  .login-box{background:#fff;border-radius:20px;padding:48px 42px;width:400px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .login-logo{text-align:center;margin-bottom:28px}
+  .login-logo .circle{width:70px;height:70px;background:var(--navy);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-size:28px;font-weight:900;color:var(--gold);margin-bottom:12px}
+  .login-logo h1{font-family:'Playfair Display';font-size:22px;color:var(--navy)}
+  .login-logo p{font-size:12px;color:#6b7a99}
+  .role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+  .role-tab{padding:9px;border:2px solid #eee;border-radius:8px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:#6b7a99;transition:.2s}
+  .role-tab.active{border-color:var(--royal);color:var(--royal);background:#eef4ff}
+  .login-input{width:100%;padding:11px 14px;border:1.5px solid #e0d8ca;border-radius:8px;font-family:'DM Sans';font-size:14px;margin-bottom:14px;outline:none;transition:.2s}
+  .login-input:focus{border-color:var(--royal)}
+  .login-btn{width:100%;padding:13px;background:var(--navy);color:#fff;border:none;border-radius:8px;font-family:'Playfair Display';font-size:16px;cursor:pointer;transition:.2s}
+  .login-btn:hover{background:var(--royal)}
+
+  /* ATTENDANCE RADIO */
+  .att-radio-group{display:flex;gap:6px;flex-wrap:wrap}
+  .att-radio{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid #ddd;transition:all .15s;white-space:nowrap;user-select:none}
+  .att-radio input[type="radio"]{width:13px;height:13px;cursor:pointer}
+  .present-radio{color:#1a7a45;border-color:#a8d5b5;background:#f0faf4}
+  .present-radio:has(input:checked){background:#d4f5e2;border-color:#27ae60}
+  .absent-radio{color:#b71c1c;border-color:#f5a5a5;background:#fff5f5}
+  .absent-radio:has(input:checked){background:#fde8e8;border-color:#e74c3c}
+  .od-radio{color:#1a4c9e;border-color:#a5bef5;background:#f0f5ff}
+  .od-radio:has(input:checked){background:#dbeafe;border-color:#2980b9}
+  .absent-student-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0ebe0}
+  .absent-student-item:last-child{border-bottom:none}
+  .absent-info{flex:1}
+  .absent-name{font-size:13.5px;font-weight:600;color:#b71c1c}
+  .absent-parent{font-size:11.5px;color:#6b7a99;margin-top:2px}
+
+  /* ERP bottom nav */
+  #erp-bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:58px;background:var(--navy);z-index:200;border-top:2px solid rgba(201,162,39,.3);overflow-x:auto;white-space:nowrap}
+  #erp-bottom-nav::-webkit-scrollbar{display:none}
+  .bnav-item{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 14px;cursor:pointer;color:rgba(255,255,255,.6);font-size:10px;font-weight:600;gap:2px;min-width:64px;transition:.15s}
+  .bnav-item .bicon{font-size:20px}
+  .bnav-item.active{color:var(--gold)}
+  #erp-hamburger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--navy);padding:4px 8px}
+  #erp-sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:140}
+
+  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#c9a22766;border-radius:3px}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .navbar{padding:0 20px}
+    .nav-links{display:none;flex-direction:column;position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;padding:20px;border-bottom:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.1);gap:4px}
+    .nav-links.open{display:flex}
+    .hamburger{display:flex}
+    .about-grid,.admissions-wrapper,.contact-wrapper,.footer-content{grid-template-columns:1fr;gap:32px}
+    .hero{padding:60px 20px 48px}
+    .hero-stats{gap:24px}
+    .highlights,.facilities-grid,.gallery-grid,.staff-grid{padding:0 20px 60px}
+    .page-header{padding:56px 20px 32px}
+    .about-grid,.admissions-wrapper,.contact-wrapper{padding:0 20px 60px}
+    .footer{padding:48px 20px 0}
+    .footer-content{padding-bottom:32px}
+    #erp-sidebar{position:fixed;top:0;left:0;bottom:0;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);z-index:150}
+    #erp-sidebar.open{transform:translateX(0)}
+    #erp-sidebar-overlay.open{display:block}
+    #erp-hamburger{display:flex;align-items:center}
+    #erp-main{padding:14px 12px 70px}
+    #erp-bottom-nav{display:block}
+    .two-col-erp{grid-template-columns:1fr}
+    .stat-grid-erp{grid-template-columns:1fr 1fr}
+    .form-grid-erp{grid-template-columns:1fr}
+    .event-cards-erp{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .hero-title{letter-spacing:-1px}
+    .hero-stats{gap:16px}
+    .stat-num{font-size:28px}
+    .login-box{width:94vw;padding:32px 20px}
+  }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="showSite()">
+    <span class="logo-icon">🎓</span>
+    <span class="logo-text">Mahesh School</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home"       class="nav-link" onclick="scrollTo('home')">Home</a></li>
+    <li><a href="#about"      class="nav-link" onclick="scrollTo('about')">About</a></li>
+    <li><a href="#facilities" class="nav-link" onclick="scrollTo('facilities')">Facilities</a></li>
+    <li><a href="#gallery"    class="nav-link" onclick="scrollTo('gallery')">Gallery</a></li>
+    <li><a href="#admissions" class="nav-link" onclick="scrollTo('admissions')">Admissions</a></li>
+    <li><a href="#staff"      class="nav-link" onclick="scrollTo('staff')">Staff</a></li>
+    <li><a href="#contact"    class="nav-link" onclick="scrollTo('contact')">Contact</a></li>
+    <li><a href="#" class="nav-link nav-erp" onclick="openERP()">📊 Dashboard</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ===================== SITE VIEW ===================== -->
+<div id="site-view">
+
+<section id="home" style="padding-top:var(--nav-h)">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Welcome to</p>
+      <h1 class="hero-title">Mahesh School</h1>
+      <p class="hero-sub">Nurturing Minds. Shaping Futures. Building Character.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('admissions').scrollIntoView({behavior:'smooth'})">Apply Now</button>
+        <button class="btn-outline"  onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="25">0</span><span class="stat-label">Years of Excellence</span></div>
+      <div class="stat"><span class="stat-num" data-target="1200">0</span><span class="stat-label">Students</span></div>
+      <div class="stat"><span class="stat-num" data-target="80">0</span><span class="stat-label">Expert Staff</span></div>
+      <div class="stat"><span class="stat-num" data-target="100">0</span><span class="stat-label">Pass Rate</span></div>
+    </div>
+  </div>
+  <div class="highlights">
+    <div class="highlight-card"><div class="hc-icon">📚</div><h3>Academic Excellence</h3><p>Our curriculum blends tradition with innovation, preparing students for national and global competitions.</p></div>
+    <div class="highlight-card"><div class="hc-icon">🏆</div><h3>Award Winning</h3><p>Recognized as Best School in the district for 5 consecutive years by the State Education Board.</p></div>
+    <div class="highlight-card"><div class="hc-icon">🌱</div><h3>Holistic Growth</h3><p>Beyond academics — sports, arts, music, and life skills shape well-rounded individuals.</p></div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<section id="about">
+  <div class="page-header"><h2 class="page-title">About Us</h2><p class="page-sub">Our Story, Mission & Vision</p></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h3>Our Story</h3>
+      <p>Founded in 1999, Mahesh School has been a beacon of quality education in the heart of our community. What began as a small institution has grown into one of the most respected schools in the region.</p>
+      <p>Our founder, Mr. K. Mahesh, believed that every child deserves access to excellent education regardless of background. That belief remains at the core of everything we do today.</p>
+      <h3>Our Mission</h3>
+      <p>To provide a safe, inclusive, and stimulating environment where every student can discover their potential, develop critical thinking skills, and grow into responsible citizens of tomorrow.</p>
+      <h3>Our Vision</h3>
+      <p>To be a globally recognized institution that produces not just academically brilliant students, but compassionate leaders and innovators who make the world a better place.</p>
+    </div>
+    <div class="about-values">
+      <h3>Core Values</h3>
+      <div class="value-item"><span>🎯</span><div><strong>Integrity</strong><p>Honesty and ethics in all actions.</p></div></div>
+      <div class="value-item"><span>💡</span><div><strong>Innovation</strong><p>Encouraging curiosity and creative thinking.</p></div></div>
+      <div class="value-item"><span>🤝</span><div><strong>Inclusion</strong><p>Every student belongs and matters.</p></div></div>
+      <div class="value-item"><span>⭐</span><div><strong>Excellence</strong><p>Striving for the highest standards.</p></div></div>
+      <div class="value-item"><span>🌍</span><div><strong>Community</strong><p>Growing together as a family.</p></div></div>
+    </div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<section id="facilities">
+  <div class="page-header"><h2 class="page-title">Our Facilities</h2><p class="page-sub">State-of-the-Art Infrastructure for Modern Learning</p></div>
+  <div class="facilities-grid">
+    <div class="facility-card"><div class="fc-icon">🖥️</div><h3>Computer Lab</h3><p>50-seat fully air-conditioned lab with latest hardware and high-speed internet for digital literacy.</p></div>
+    <div class="facility-card"><div class="fc-icon">🔬</div><h3>Science Laboratories</h3><p>Separate Physics, Chemistry, and Biology labs equipped with modern instruments for hands-on experiments.</p></div>
+    <div class="facility-card"><div class="fc-icon">📖</div><h3>Library</h3><p>A vast collection of 10,000+ books, journals, and digital resources for students and teachers.</p></div>
+    <div class="facility-card"><div class="fc-icon">⚽</div><h3>Sports Ground</h3><p>Large playground with cricket pitch, football ground, basketball court, and athletics track.</p></div>
+    <div class="facility-card"><div class="fc-icon">🎨</div><h3>Art & Craft Room</h3><p>Dedicated space for painting, sculpture, and creative arts to nurture artistic talent.</p></div>
+    <div class="facility-card"><div class="fc-icon">🎵</div><h3>Music Room</h3><p>Soundproofed room with vocal and instrumental training in Carnatic and Western music.</p></div>
+    <div class="facility-card"><div class="fc-icon">🍽️</div><h3>Canteen</h3><p>Hygienic, nutritious meals prepared fresh daily. Special diet options available on request.</p></div>
+    <div class="facility-card"><div class="fc-icon">🚌</div><h3>Transport</h3><p>GPS-tracked buses covering 20+ routes across the city for safe and timely student commute.</p></div>
+    <div class="facility-card"><div class="fc-icon">🏥</div><h3>Medical Room</h3><p>On-campus nurse and first aid room with regular doctor visits to ensure student well-being.</p></div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<section id="gallery">
+  <div class="page-header"><h2 class="page-title">Gallery</h2><p class="page-sub">Memories & Moments from Mahesh School</p></div>
+  <div class="gallery-filter">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="events">Events</button>
+    <button class="filter-btn" data-filter="sports">Sports</button>
+    <button class="filter-btn" data-filter="academics">Academics</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item" data-cat="events"><div class="gallery-img" style="background:linear-gradient(135deg,#f6d365,#fda085)">🎭<span>Annual Day 2024</span></div></div>
+    <div class="gallery-item" data-cat="sports"><div class="gallery-img" style="background:linear-gradient(135deg,#84fab0,#8fd3f4)">🏆<span>Sports Day 2024</span></div></div>
+    <div class="gallery-item" data-cat="academics"><div class="gallery-img" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">🎓<span>Graduation Day</span></div></div>
+    <div class="gallery-item" data-cat="events"><div class="gallery-img" style="background:linear-gradient(135deg,#fccb90,#d57eeb)">🪔<span>Diwali Celebration</span></div></div>
+    <div class="gallery-item" data-cat="sports"><div class="gallery-img" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">⚽<span>Football Tournament</span></div></div>
+    <div class="gallery-item" data-cat="academics"><div class="gallery-img" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🔬<span>Science Exhibition</span></div></div>
+    <div class="gallery-item" data-cat="events"><div class="gallery-img" style="background:linear-gradient(135deg,#f093fb,#f5576c)">🎨<span>Art Competition</span></div></div>
+    <div class="gallery-item" data-cat="sports"><div class="gallery-img" style="background:linear-gradient(135deg,#5ee7df,#b490ca)">🏏<span>Cricket Match</span></div></div>
+    <div class="gallery-item" data-cat="academics"><div class="gallery-img" style="background:linear-gradient(135deg,#fddb92,#d1fdff)">📚<span>Quiz Bowl</span></div></div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<section id="admissions">
+  <div class="page-header"><h2 class="page-title">Admissions</h2><p class="page-sub">Join the Mahesh School Family</p></div>
+  <div class="admissions-wrapper">
+    <div class="admission-info">
+      <h3>Admission Process</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong>Fill Application</strong><p>Complete the online or offline application form with required details.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><strong>Submit Documents</strong><p>Provide birth certificate, transfer certificate, and previous mark sheets.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><strong>Entrance Test</strong><p>Students appear for a simple assessment test (LKG–Grade 5 exempt).</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><strong>Interview</strong><p>A brief interaction with parents and the child with our principal.</p></div></div>
+        <div class="step"><div class="step-num">5</div><div><strong>Confirmation</strong><p>Pay the admission fee and receive your welcome kit!</p></div></div>
+      </div>
+      <div class="fees-box">
+        <h4>Fee Structure (2024–25)</h4>
+        <table class="fee-table">
+          <tr><th>Class</th><th>Annual Fee</th></tr>
+          <tr><td>LKG – UKG</td><td>₹18,000</td></tr>
+          <tr><td>Grade 1 – 5</td><td>₹22,000</td></tr>
+          <tr><td>Grade 6 – 8</td><td>₹26,000</td></tr>
+          <tr><td>Grade 9 – 10</td><td>₹30,000</td></tr>
+          <tr><td>Grade 11 – 12</td><td>₹35,000</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="admission-form-box">
+      <h3>Quick Enquiry</h3>
+      <div class="enquiry-form">
+        <input type="text" placeholder="Parent / Guardian Name" class="form-input"/>
+        <input type="text" placeholder="Student Name" class="form-input"/>
+        <input type="tel"  placeholder="Phone Number" class="form-input"/>
+        <input type="email" placeholder="Email Address" class="form-input"/>
+        <select class="form-input">
+          <option value="">Applying for Class</option>
+          <option>LKG</option><option>UKG</option>
+          <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option>
+          <option>Grade 4</option><option>Grade 5</option><option>Grade 6</option>
+          <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+          <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+        </select>
+        <textarea class="form-input" rows="3" placeholder="Any message or query..."></textarea>
+        <button class="btn-primary" onclick="submitEnquiry()">Submit Enquiry</button>
+      </div>
+      <p id="formSuccess" class="form-success" style="display:none">✅ Thank you! We'll contact you soon.</p>
+    </div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<section id="staff">
+  <div class="page-header"><h2 class="page-title">Our Staff</h2><p class="page-sub">Dedicated Educators Shaping Young Minds</p></div>
+  <div class="staff-grid">
+    <div class="staff-card principal"><div class="staff-avatar">👨‍💼</div><h3>Mr. K. Mahesh</h3><span class="staff-role">Founder & Principal</span><p>M.Ed, Ph.D. | 30+ years in education. Visionary leader who built Mahesh School from ground up.</p></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍🏫</div><h3>Mrs. Priya Rajan</h3><span class="staff-role">Vice Principal</span><p>M.Sc, B.Ed | 20 years experience. Heads academics and curriculum development.</p></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍🔬</div><h3>Mr. Suresh Kumar</h3><span class="staff-role">HOD – Science</span><p>M.Sc Physics | 15 years. State award winner for innovative teaching methods.</p></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍💻</div><h3>Ms. Deepa Nair</h3><span class="staff-role">HOD – Mathematics</span><p>M.Sc Maths, B.Ed | 12 years. Known for making complex concepts simple and fun.</p></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍🎨</div><h3>Mr. Ramesh Babu</h3><span class="staff-role">Arts & Culture</span><p>B.F.A, Diploma in Dance | 10 years. Leads cultural events and artistic programs.</p></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍⚕️</div><h3>Ms. Kavitha S.</h3><span class="staff-role">School Counselor</span><p>M.A. Psychology | Provides emotional support and career guidance to students.</p></div>
+    <div class="staff-card"><div class="staff-avatar">🏃</div><h3>Mr. Arun Pandian</h3><span class="staff-role">Physical Education</span><p>B.P.Ed | National level athlete. Coaches cricket, football, and athletics.</p></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍💻</div><h3>Mr. Vikram S.</h3><span class="staff-role">HOD – Computer Science</span><p>MCA, B.Ed | 8 years. Expert in coding, AI basics, and digital literacy programs.</p></div>
+  </div>
+</section>
+<div class="section-sep"></div>
+
+<section id="contact">
+  <div class="page-header"><h2 class="page-title">Contact Us</h2><p class="page-sub">We'd Love to Hear From You</p></div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <div class="contact-card"><span>📍</span><div><strong>Address</strong><p>Mahesh School, No. 45, Gandhi Nagar Main Road,<br>Chennai – 600 042, Tamil Nadu, India.</p></div></div>
+      <div class="contact-card"><span>📞</span><div><strong>Phone</strong><p>+91 44 2345 6789<br>+91 98765 43210 (Admissions)</p></div></div>
+      <div class="contact-card"><span>📧</span><div><strong>Email</strong><p>info@maheshschool.edu.in<br>admissions@maheshschool.edu.in</p></div></div>
+      <div class="contact-card"><span>🕐</span><div><strong>Office Hours</strong><p>Mon – Fri: 8:00 AM – 4:30 PM<br>Saturday: 9:00 AM – 12:00 PM</p></div></div>
+      <div class="map-placeholder"><div class="map-inner">Mahesh School<br>Chennai, Tamil Nadu</div></div>
+    </div>
+    <div class="contact-form-box">
+      <h3>Send a Message</h3>
+      <div class="contact-form">
+        <input type="text"  class="form-input" placeholder="Your Name"/>
+        <input type="email" class="form-input" placeholder="Email Address"/>
+        <input type="tel"   class="form-input" placeholder="Phone Number"/>
+        <select class="form-input"><option value="">Subject</option><option>Admissions Enquiry</option><option>Fee Payment</option><option>General Query</option><option>Feedback</option><option>Other</option></select>
+        <textarea class="form-input" rows="5" placeholder="Your message here..."></textarea>
+        <button class="btn-primary" onclick="submitContact()">Send Message</button>
+      </div>
+      <p id="contactSuccess" class="form-success" style="display:none">✅ Message sent! We'll reply within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:10px"><span class="logo-icon">🎓</span><span class="logo-text">Mahesh School</span></div>
+      <p>Nurturing Minds. Shaping Futures.<br>Est. 1999 · Chennai, Tamil Nadu</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#home" onclick="scrollToSection('home')">Home</a>
+      <a href="#about" onclick="scrollToSection('about')">About</a>
+      <a href="#facilities" onclick="scrollToSection('facilities')">Facilities</a>
+      <a href="#admissions" onclick="scrollToSection('admissions')">Admissions</a>
+      <a href="#contact" onclick="scrollToSection('contact')">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <p>📍 Gandhi Nagar, Chennai – 600 042</p>
+      <p>📞 +91 44 2345 6789</p>
+      <p>📧 info@maheshschool.edu.in</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Mahesh School. All Rights Reserved.</div>
+</footer>
+</div><!-- end site-view -->
+
+<!-- ===================== ERP VIEW ===================== -->
+<div id="erp-view">
+  <div id="erp-topbar">
+    <div class="erp-title-area">
+      <button id="erp-hamburger" onclick="toggleErpSidebar()">☰</button>
+      <div class="erp-page-title" id="erp-topbar-title">Dashboard</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="back-btn" onclick="showSite()">← Back to Website</button>
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--royal);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px">AD</div>
+    </div>
+  </div>
+
+  <div id="erp-body">
+    <!-- ERP Login -->
+    <div id="erp-login" style="display:none">
+      <div class="login-box">
+        <div class="login-logo">
+          <div class="circle">M</div>
+          <h1>Mahesh School</h1>
+          <p>School ERP Management System</p>
+        </div>
+        <div class="role-tabs">
+          <div class="role-tab active" onclick="setErpRole(this,'Admin')">🛡️ Admin</div>
+          <div class="role-tab" onclick="setErpRole(this,'Teacher')">📚 Teacher</div>
+          <div class="role-tab" onclick="setErpRole(this,'Student')">🎓 Student</div>
+          <div class="role-tab" onclick="setErpRole(this,'Parent')">👪 Parent</div>
+        </div>
+        <input class="login-input" type="text" placeholder="Username" id="l-user" value="admin">
+        <input class="login-input" type="password" placeholder="Password" id="l-pass" value="admin123">
+        <button class="login-btn" onclick="doErpLogin()">Login →</button>
+      </div>
+    </div>
+
+    <!-- ERP Sidebar -->
+    <nav id="erp-sidebar" style="display:none">
+      <div class="school-brand"><div class="school-logo">M</div><h2>Mahesh School</h2><p>ERP Management System</p></div>
+      <div class="nav-section">
+        <div class="nav-label">Main</div>
+        <div class="erp-nav-item active" onclick="showErpPage('dashboard',this)"><span class="icon">🏠</span> Dashboard</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">People</div>
+        <div class="erp-nav-item" onclick="showErpPage('students',this)"><span class="icon">🎓</span> Students</div>
+        <div class="erp-nav-item" onclick="showErpPage('teachers',this)"><span class="icon">👨‍🏫</span> Teachers</div>
+        <div class="erp-nav-item" onclick="showErpPage('parents',this)"><span class="icon">👪</span> Parent Portal</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Academic</div>
+        <div class="erp-nav-item" onclick="showErpPage('attendance',this)"><span class="icon">📋</span> Attendance</div>
+        <div class="erp-nav-item" onclick="showErpPage('exams',this)"><span class="icon">📝</span> Exams</div>
+        <div class="erp-nav-item" onclick="showErpPage('timetable',this)"><span class="icon">🗓️</span> Timetable</div>
+        <div class="erp-nav-item" onclick="showErpPage('subjects',this)"><span class="icon">📚</span> Subjects</div>
+        <div class="erp-nav-item" onclick="showErpPage('homework',this)"><span class="icon">📄</span> Homework</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Finance</div>
+        <div class="erp-nav-item" onclick="showErpPage('fees',this)"><span class="icon">💰</span> Fees</div>
+        <div class="erp-nav-item" onclick="showErpPage('accounts',this)"><span class="icon">📊</span> Accounts</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Facilities</div>
+        <div class="erp-nav-item" onclick="showErpPage('library',this)"><span class="icon">📖</span> Library</div>
+        <div class="erp-nav-item" onclick="showErpPage('transport',this)"><span class="icon">🚌</span> Transport</div>
+        <div class="erp-nav-item" onclick="showErpPage('hostel',this)"><span class="icon">🏠</span> Hostel</div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Communication</div>
+        <div class="erp-nav-item" onclick="showErpPage('communication',this)"><span class="icon">📣</span> Communication</div>
+        <div class="erp-nav-item" onclick="showErpPage('events',this)"><span class="icon">🎉</span> Events & Notices</div>
+      </div>
+    </nav>
+
+    <div id="erp-sidebar-overlay" onclick="closeErpSidebar()"></div>
+
+    <!-- ERP Main -->
+    <div id="erp-main" style="display:none">
+
+      <!-- DASHBOARD -->
+      <div class="erp-page active" id="erp-page-dashboard">
+        <div class="stat-grid-erp">
+          <div class="stat-card-erp"><div class="sc-accent" style="background:#1a3a6e"></div><div class="sc-icon">🎓</div><div class="sc-label">Total Students</div><div class="sc-value" style="color:var(--royal)">1,248</div><div class="sc-change">▲ 48 this term</div></div>
+          <div class="stat-card-erp"><div class="sc-accent" style="background:#c9a227"></div><div class="sc-icon">👨‍🏫</div><div class="sc-label">Total Teachers</div><div class="sc-value" style="color:var(--gold)">86</div><div class="sc-change">▲ 4 new joins</div></div>
+          <div class="stat-card-erp"><div class="sc-accent" style="background:#27ae60"></div><div class="sc-icon">✅</div><div class="sc-label">Today Attendance</div><div class="sc-value" style="color:var(--success)">94%</div><div class="sc-change">1,173 present</div></div>
+          <div class="stat-card-erp"><div class="sc-accent" style="background:#e74c3c"></div><div class="sc-icon">💰</div><div class="sc-label">Fees Collected</div><div class="sc-value" style="color:var(--danger)">₹4.2L</div><div class="sc-change">This month</div></div>
+          <div class="stat-card-erp"><div class="sc-accent" style="background:#f39c12"></div><div class="sc-icon">⏳</div><div class="sc-label">Pending Fees</div><div class="sc-value" style="color:var(--warning)">₹1.1L</div><div class="sc-change">142 students</div></div>
+          <div class="stat-card-erp"><div class="sc-accent" style="background:#2980b9"></div><div class="sc-icon">📖</div><div class="sc-label">Books Issued</div><div class="sc-value" style="color:var(--info)">312</div><div class="sc-change">28 overdue</div></div>
+        </div>
+        <div class="two-col-erp">
+          <div class="form-card-erp">
+            <h4>Monthly Attendance Overview</h4>
+            <div class="chart-area" id="att-chart"></div>
+          </div>
+          <div class="form-card-erp">
+            <h4>Fees Collection Status</h4>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>Tuition Fees</span><strong>82%</strong></div>
+            <div class="progress"><div class="progress-fill" style="width:82%;background:var(--royal)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin:10px 0 4px"><span>Hostel Fees</span><strong>70%</strong></div>
+            <div class="progress"><div class="progress-fill" style="width:70%;background:var(--gold)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin:10px 0 4px"><span>Transport Fees</span><strong>90%</strong></div>
+            <div class="progress"><div class="progress-fill" style="width:90%;background:var(--success)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin:10px 0 4px"><span>Exam Fees</span><strong>60%</strong></div>
+            <div class="progress"><div class="progress-fill" style="width:60%;background:var(--danger)"></div></div>
+          </div>
+        </div>
+        <div class="two-col-erp">
+          <div class="form-card-erp">
+            <h4>📌 Notice Board</h4>
+            <ul class="notice-list">
+              <li><span class="notice-dot" style="background:var(--danger)"></span><div><div class="notice-title">Final Exam Schedule Released</div><div class="notice-date">May 15, 2025</div></div></li>
+              <li><span class="notice-dot" style="background:var(--gold)"></span><div><div class="notice-title">Annual Day Celebration – June 10</div><div class="notice-date">May 13, 2025</div></div></li>
+              <li><span class="notice-dot" style="background:var(--royal)"></span><div><div class="notice-title">Sports Day Registration Open</div><div class="notice-date">May 10, 2025</div></div></li>
+              <li><span class="notice-dot" style="background:var(--success)"></span><div><div class="notice-title">Summer vacation from May 20</div><div class="notice-date">May 8, 2025</div></div></li>
+              <li><span class="notice-dot" style="background:#6b7a99"></span><div><div class="notice-title">Library books return due May 18</div><div class="notice-date">May 5, 2025</div></div></li>
+            </ul>
+          </div>
+          <div class="form-card-erp">
+            <h4>🎉 Upcoming Events</h4>
+            <div class="event-cards-erp">
+              <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--royal)"></div><div class="event-body-erp"><div class="ev-title">Final Examinations</div><div class="ev-date">📅 May 20 – June 2</div><div class="ev-desc">Class 10 & 12 board examinations</div></div></div>
+              <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--gold)"></div><div class="event-body-erp"><div class="ev-title">Annual Day</div><div class="ev-date">📅 June 10, 2025</div><div class="ev-desc">Cultural programs & prize distribution</div></div></div>
+              <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--success)"></div><div class="event-body-erp"><div class="ev-title">Sports Meet</div><div class="ev-date">📅 June 15, 2025</div><div class="ev-desc">Inter-house sports competition</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENTS -->
+      <div class="erp-page" id="erp-page-students">
+        <div class="section-hdr-erp"><h3>Student Management</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('add-student-form')">+ Add Student</button></div>
+        <div id="add-student-form" style="display:none" class="form-card-erp">
+          <h4>Add New Student</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>First Name</label><input placeholder="First name"></div>
+            <div class="form-group-erp"><label>Last Name</label><input placeholder="Last name"></div>
+            <div class="form-group-erp"><label>Admission No.</label><input placeholder="MSS-2025-XXX"></div>
+            <div class="form-group-erp"><label>Class</label><select><option>Class 1</option><option>Class 6</option><option>Class 10</option><option>Class 12</option></select></div>
+            <div class="form-group-erp"><label>Section</label><select><option>A</option><option>B</option><option>C</option></select></div>
+            <div class="form-group-erp"><label>Date of Birth</label><input type="date"></div>
+            <div class="form-group-erp"><label>Gender</label><select><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="form-group-erp"><label>Father's Name</label><input placeholder="Father name"></div>
+            <div class="form-group-erp"><label>Mobile</label><input placeholder="Parent mobile"></div>
+            <div class="form-group-erp"><label>Email</label><input type="email" placeholder="parent@email.com"></div>
+            <div class="form-group-erp"><label>Blood Group</label><select><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="ebtn ebtn-primary" onclick="alert('Student added!')">Save</button>
+            <button class="ebtn" style="background:#eee" onclick="erpToggleForm('add-student-form')">Cancel</button>
+          </div>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Adm. No</th><th>Student Name</th><th>Class</th><th>Gender</th><th>Parent</th><th>Mobile</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>MSS-001</td><td>Arjun Kumar</td><td>10-A</td><td>Male</td><td>Ravi Kumar</td><td>9876543210</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button> <button class="ebtn ebtn-sm ebtn-danger">Del</button></td></tr>
+              <tr><td>MSS-002</td><td>Priya Sharma</td><td>9-B</td><td>Female</td><td>Suresh Sharma</td><td>9876543211</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button> <button class="ebtn ebtn-sm ebtn-danger">Del</button></td></tr>
+              <tr><td>MSS-003</td><td>Vikram Singh</td><td>12-A</td><td>Male</td><td>Mohan Singh</td><td>9876543212</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button> <button class="ebtn ebtn-sm ebtn-danger">Del</button></td></tr>
+              <tr><td>MSS-004</td><td>Kavya Reddy</td><td>11-C</td><td>Female</td><td>Anand Reddy</td><td>9876543213</td><td><span class="badge-pill pill-orange">Transfer</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button> <button class="ebtn ebtn-sm ebtn-danger">Del</button></td></tr>
+              <tr><td>MSS-005</td><td>Rahul Nair</td><td>8-A</td><td>Male</td><td>Saji Nair</td><td>9876543214</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button> <button class="ebtn ebtn-sm ebtn-danger">Del</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEACHERS -->
+      <div class="erp-page" id="erp-page-teachers">
+        <div class="section-hdr-erp"><h3>Teacher Management</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('add-teacher-form')">+ Add Teacher</button></div>
+        <div id="add-teacher-form" style="display:none" class="form-card-erp">
+          <h4>Add New Teacher</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Teacher Name</label><input placeholder="Full name"></div>
+            <div class="form-group-erp"><label>Teacher ID</label><input placeholder="MST-2025-XXX"></div>
+            <div class="form-group-erp"><label>Subject</label><select><option>Mathematics</option><option>Science</option><option>English</option><option>Tamil</option><option>Computer</option></select></div>
+            <div class="form-group-erp"><label>Qualification</label><input placeholder="B.Ed, M.Sc..."></div>
+            <div class="form-group-erp"><label>Mobile</label><input placeholder="Mobile number"></div>
+            <div class="form-group-erp"><label>Salary (₹)</label><input type="number" placeholder="Monthly salary"></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="ebtn ebtn-primary" onclick="alert('Teacher added!')">Save</button>
+            <button class="ebtn" style="background:#eee" onclick="erpToggleForm('add-teacher-form')">Cancel</button>
+          </div>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Teacher ID</th><th>Name</th><th>Subject</th><th>Qualification</th><th>Mobile</th><th>Salary</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>MST-001</td><td>Mrs. Lakshmi Devi</td><td>Mathematics</td><td>M.Sc, B.Ed</td><td>9876540001</td><td>₹42,000</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>MST-002</td><td>Mr. Subramaniam</td><td>Science</td><td>M.Sc, B.Ed</td><td>9876540002</td><td>₹40,000</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>MST-003</td><td>Ms. Anitha Priya</td><td>English</td><td>MA, B.Ed</td><td>9876540003</td><td>₹38,000</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>MST-004</td><td>Mr. Karthik Raja</td><td>Tamil</td><td>MA Tamil, B.Ed</td><td>9876540004</td><td>₹36,000</td><td><span class="badge-pill pill-green">Active</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>MST-005</td><td>Ms. Deepa Menon</td><td>Computer</td><td>MCA, B.Ed</td><td>9876540005</td><td>₹44,000</td><td><span class="badge-pill pill-orange">On Leave</span></td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE (UPDATED) -->
+      <div class="erp-page" id="erp-page-attendance">
+        <div class="section-hdr-erp"><h3>Attendance Management</h3></div>
+        <!-- Live Summary Stats -->
+        <div class="stat-grid-erp">
+          <div class="stat-card-erp" style="border-top:4px solid var(--success)">
+            <div class="sc-icon">✅</div><div class="sc-label">Present Today</div>
+            <div class="sc-value" style="color:var(--success)" id="att-stat-present">0</div>
+            <div class="sc-change" id="att-stat-pct">0%</div>
+          </div>
+          <div class="stat-card-erp" style="border-top:4px solid var(--danger)">
+            <div class="sc-icon">❌</div><div class="sc-label">Absent Today</div>
+            <div class="sc-value" style="color:var(--danger)" id="att-stat-absent">0</div>
+            <div class="sc-change">Need to notify</div>
+          </div>
+          <div class="stat-card-erp" style="border-top:4px solid var(--info)">
+            <div class="sc-icon">🏫</div><div class="sc-label">On Duty (OD)</div>
+            <div class="sc-value" style="color:var(--info)" id="att-stat-od">0</div>
+            <div class="sc-change">Excused absence</div>
+          </div>
+          <div class="stat-card-erp" style="border-top:4px solid var(--gold)">
+            <div class="sc-icon">👨‍🎓</div><div class="sc-label">Total Students</div>
+            <div class="sc-value" style="color:var(--gold)" id="att-stat-total">0</div>
+            <div class="sc-change">Class 10-A</div>
+          </div>
+        </div>
+        <div class="two-col-erp">
+          <!-- Attendance Table -->
+          <div class="form-card-erp">
+            <h4>Mark Student Attendance</h4>
+            <div class="form-grid-erp" style="grid-template-columns:1fr 1fr;margin-bottom:16px">
+              <div class="form-group-erp"><label>Class</label><select><option>Class 10-A</option><option>Class 9-B</option><option>Class 12-A</option></select></div>
+              <div class="form-group-erp"><label>Date</label><input type="date" id="att-date"></div>
+            </div>
+            <div class="table-wrap-erp">
+              <table>
+                <thead><tr><th style="width:60px">Roll</th><th>Student Name</th><th>Status</th></tr></thead>
+                <tbody id="att-student-tbody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="ebtn ebtn-primary" onclick="saveAttendance()">💾 Save Attendance</button>
+              <button class="ebtn ebtn-whatsapp" onclick="sendAllAbsentWhatsApp()">📲 WhatsApp All Absent</button>
+            </div>
+          </div>
+          <!-- Absent Panel -->
+          <div class="form-card-erp">
+            <h4>Absent Students – Today</h4>
+            <ul id="att-absent-panel" style="padding:0;list-style:none"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEES -->
+      <div class="erp-page" id="erp-page-fees">
+        <div class="section-hdr-erp"><h3>Fees Management</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('add-fee-form')">+ Collect Fee</button></div>
+        <div class="stat-grid-erp">
+          <div class="stat-card-erp"><div class="sc-label">Tuition Fees</div><div class="sc-value" style="color:var(--royal)">₹2.8L</div><div class="sc-change">Collected this month</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Hostel Fees</div><div class="sc-value" style="color:var(--gold)">₹85K</div><div class="sc-change">Collected this month</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Transport Fees</div><div class="sc-value" style="color:var(--success)">₹42K</div><div class="sc-change">Collected this month</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Pending Total</div><div class="sc-value" style="color:var(--danger)">₹1.1L</div><div class="sc-change">142 students</div></div>
+        </div>
+        <div id="add-fee-form" style="display:none" class="form-card-erp">
+          <h4>Collect Fee Payment</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Admission No.</label><input placeholder="MSS-XXX"></div>
+            <div class="form-group-erp"><label>Fee Type</label><select><option>Tuition</option><option>Hostel</option><option>Transport</option><option>Exam</option></select></div>
+            <div class="form-group-erp"><label>Amount (₹)</label><input type="number" placeholder="0.00"></div>
+            <div class="form-group-erp"><label>Payment Mode</label><select><option>Cash</option><option>Online Transfer</option><option>Cheque</option></select></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="ebtn ebtn-primary" onclick="showErpReceipt()">Collect & Print Receipt</button>
+            <button class="ebtn" style="background:#eee" onclick="erpToggleForm('add-fee-form')">Cancel</button>
+          </div>
+        </div>
+        <div id="erp-receipt-area" style="display:none;margin-bottom:20px">
+          <div class="receipt">
+            <div class="receipt-hdr"><div style="font-family:'Playfair Display';font-size:20px;font-weight:900;color:var(--navy)">Mahesh School</div><div style="font-size:12px;color:#6b7a99">Fee Receipt</div></div>
+            <div class="receipt-row"><span>Receipt No</span><span>#RCP-20250515-001</span></div>
+            <div class="receipt-row"><span>Student Name</span><span>Arjun Kumar</span></div>
+            <div class="receipt-row"><span>Class</span><span>10-A</span></div>
+            <div class="receipt-row"><span>Fee Type</span><span>Tuition Fees – Term 2</span></div>
+            <div class="receipt-row"><span>Date</span><span>15 May 2025</span></div>
+            <div class="receipt-row total"><span>Total Amount</span><span>₹8,500</span></div>
+            <div style="text-align:center;margin-top:14px"><button class="ebtn ebtn-primary" onclick="window.print()">🖨️ Print</button></div>
+          </div>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Receipt No</th><th>Student</th><th>Class</th><th>Fee Type</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>RCP-001</td><td>Arjun Kumar</td><td>10-A</td><td>Tuition</td><td>₹8,500</td><td>May 15</td><td><span class="badge-pill pill-green">Paid</span></td></tr>
+              <tr><td>RCP-002</td><td>Priya Sharma</td><td>9-B</td><td>Tuition + Transport</td><td>₹9,200</td><td>May 14</td><td><span class="badge-pill pill-green">Paid</span></td></tr>
+              <tr><td>--</td><td>Ravi Chandran</td><td>10-A</td><td>Tuition</td><td>₹8,500</td><td>--</td><td><span class="badge-pill pill-red">Pending</span></td></tr>
+              <tr><td>--</td><td>Meena Krishnan</td><td>9-B</td><td>Tuition + Hostel</td><td>₹13,000</td><td>--</td><td><span class="badge-pill pill-red">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EXAMS -->
+      <div class="erp-page" id="erp-page-exams">
+        <div class="section-hdr-erp"><h3>Exam Management</h3><button class="ebtn ebtn-primary" onclick="alert('Hall tickets generated!')">📄 Generate Hall Tickets</button></div>
+        <div class="two-col-erp">
+          <div class="form-card-erp">
+            <h4>Enter Marks</h4>
+            <div class="form-grid-erp" style="margin-bottom:16px">
+              <div class="form-group-erp"><label>Class</label><select><option>Class 10-A</option></select></div>
+              <div class="form-group-erp"><label>Subject</label><select><option>Mathematics</option><option>Science</option><option>English</option></select></div>
+              <div class="form-group-erp"><label>Exam Type</label><select><option>Internal</option><option>Semester</option><option>Annual</option></select></div>
+              <div class="form-group-erp"><label>Max Marks</label><input type="number" value="100"></div>
+            </div>
+            <div class="table-wrap-erp">
+              <table>
+                <thead><tr><th>Student</th><th>Marks</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Arjun Kumar</td><td><input style="width:70px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;text-align:center" value="88"></td><td><span class="badge-pill pill-green">A+</span></td></tr>
+                  <tr><td>Priya Sharma</td><td><input style="width:70px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;text-align:center" value="92"></td><td><span class="badge-pill pill-green">A+</span></td></tr>
+                  <tr><td>Ravi Chandran</td><td><input style="width:70px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;text-align:center" value="71"></td><td><span class="badge-pill pill-blue">B</span></td></tr>
+                  <tr><td>Kavya Reddy</td><td><input style="width:70px;padding:4px 8px;border:1px solid #ddd;border-radius:4px;text-align:center" value="79"></td><td><span class="badge-pill pill-blue">B+</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="ebtn ebtn-primary" style="margin-top:14px" onclick="alert('Marks saved!')">Save Marks</button>
+          </div>
+          <div class="form-card-erp">
+            <h4>Rank List – Class 10-A</h4>
+            <div class="table-wrap-erp">
+              <table>
+                <thead><tr><th>Rank</th><th>Student</th><th>Total</th><th>%</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>🥇 1</td><td>Priya Sharma</td><td>552/600</td><td>92%</td><td><span class="badge-pill pill-green">A+</span></td></tr>
+                  <tr><td>🥈 2</td><td>Arjun Kumar</td><td>528/600</td><td>88%</td><td><span class="badge-pill pill-green">A+</span></td></tr>
+                  <tr><td>🥉 3</td><td>Kavya Reddy</td><td>490/600</td><td>81.7%</td><td><span class="badge-pill pill-blue">B+</span></td></tr>
+                  <tr><td>4</td><td>Rahul Nair</td><td>462/600</td><td>77%</td><td><span class="badge-pill pill-blue">B</span></td></tr>
+                  <tr><td>5</td><td>Ravi Chandran</td><td>445/600</td><td>74.2%</td><td><span class="badge-pill pill-blue">B</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="ebtn ebtn-gold" style="margin-top:14px;font-size:12px" onclick="alert('Results published!')">📢 Publish Results</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMETABLE -->
+      <div class="erp-page" id="erp-page-timetable">
+        <div class="section-hdr-erp"><h3>Timetable Management</h3></div>
+        <div class="form-card-erp">
+          <h4>Class Timetable – Class 10-A</h4>
+          <div class="timetable-wrap">
+            <table class="timetable">
+              <thead><tr><th>Period</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th><th>Saturday</th></tr></thead>
+              <tbody>
+                <tr><td><strong>08:00–08:45</strong></td><td><div class="tt-period">Mathematics</div></td><td><div class="tt-period">English</div></td><td><div class="tt-period">Science</div></td><td><div class="tt-period">Tamil</div></td><td><div class="tt-period">Mathematics</div></td><td><div class="tt-period">Computer</div></td></tr>
+                <tr><td><strong>08:45–09:30</strong></td><td><div class="tt-period">Science</div></td><td><div class="tt-period">Mathematics</div></td><td><div class="tt-period">Tamil</div></td><td><div class="tt-period">English</div></td><td><div class="tt-period">Science</div></td><td><div class="tt-period">Social</div></td></tr>
+                <tr><td><strong>09:30–09:45</strong></td><td colspan="6"><div class="tt-break">☕ Morning Break</div></td></tr>
+                <tr><td><strong>09:45–10:30</strong></td><td><div class="tt-period">English</div></td><td><div class="tt-period">Science</div></td><td><div class="tt-period">Mathematics</div></td><td><div class="tt-period">Computer</div></td><td><div class="tt-period">Tamil</div></td><td><div class="tt-period">P.T.</div></td></tr>
+                <tr><td><strong>10:30–11:15</strong></td><td><div class="tt-period">Tamil</div></td><td><div class="tt-period">Social</div></td><td><div class="tt-period">English</div></td><td><div class="tt-period">Science</div></td><td><div class="tt-period">Social</div></td><td><div class="tt-period">Art</div></td></tr>
+                <tr><td><strong>12:00–12:45</strong></td><td colspan="6"><div class="tt-break">🍱 Lunch Break</div></td></tr>
+                <tr><td><strong>12:45–01:30</strong></td><td><div class="tt-period">Computer</div></td><td><div class="tt-period">P.T.</div></td><td><div class="tt-period">Social</div></td><td><div class="tt-period">English</div></td><td><div class="tt-period">Computer</div></td><td style="text-align:center;color:#6b7a99">--</td></tr>
+                <tr><td><strong>01:30–02:15</strong></td><td><div class="tt-period">P.T.</div></td><td><div class="tt-period">Computer</div></td><td><div class="tt-period">P.T.</div></td><td><div class="tt-period">Art</div></td><td><div class="tt-period">Library</div></td><td style="text-align:center;color:#6b7a99">--</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBJECTS -->
+      <div class="erp-page" id="erp-page-subjects">
+        <div class="section-hdr-erp"><h3>Subject Management</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('add-sub-form')">+ Add Subject</button></div>
+        <div id="add-sub-form" style="display:none" class="form-card-erp">
+          <h4>Add Subject</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Subject Name</label><input placeholder="e.g. Mathematics"></div>
+            <div class="form-group-erp"><label>Subject Code</label><input placeholder="e.g. MATH10"></div>
+            <div class="form-group-erp"><label>Class</label><select><option>All Classes</option><option>Class 10</option><option>Class 11</option></select></div>
+            <div class="form-group-erp"><label>Assigned Teacher</label><select><option>Mrs. Lakshmi Devi</option><option>Mr. Subramaniam</option><option>Ms. Anitha Priya</option></select></div>
+          </div>
+          <button class="ebtn ebtn-primary" style="margin-top:14px" onclick="alert('Subject added!')">Save</button>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Code</th><th>Subject</th><th>Class</th><th>Teacher</th><th>Periods/Week</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>MATH10</td><td>Mathematics</td><td>Class 10</td><td>Mrs. Lakshmi Devi</td><td>6</td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>SCI10</td><td>Science</td><td>Class 10</td><td>Mr. Subramaniam</td><td>6</td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>ENG10</td><td>English</td><td>Class 10</td><td>Ms. Anitha Priya</td><td>5</td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>TAM10</td><td>Tamil</td><td>Class 10</td><td>Mr. Karthik Raja</td><td>5</td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+              <tr><td>COMP10</td><td>Computer Science</td><td>Class 10</td><td>Ms. Deepa Menon</td><td>4</td><td><button class="ebtn ebtn-sm ebtn-primary">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LIBRARY -->
+      <div class="erp-page" id="erp-page-library">
+        <div class="section-hdr-erp"><h3>Library Management</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('issue-form')">+ Issue Book</button></div>
+        <div class="stat-grid-erp">
+          <div class="stat-card-erp"><div class="sc-label">Total Books</div><div class="sc-value" style="color:var(--royal)">4,280</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Issued</div><div class="sc-value" style="color:var(--gold)">312</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Overdue</div><div class="sc-value" style="color:var(--danger)">28</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Fine Collected</div><div class="sc-value" style="color:var(--success)">₹1,420</div></div>
+        </div>
+        <div id="issue-form" style="display:none" class="form-card-erp">
+          <h4>Issue / Return Book</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Book Name / Code</label><input placeholder="Search book"></div>
+            <div class="form-group-erp"><label>Student Admission No.</label><input placeholder="MSS-XXX"></div>
+            <div class="form-group-erp"><label>Issue Date</label><input type="date"></div>
+            <div class="form-group-erp"><label>Return Due Date</label><input type="date"></div>
+          </div>
+          <button class="ebtn ebtn-primary" style="margin-top:14px" onclick="alert('Book issued!')">Issue Book</button>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Book Name</th><th>Author</th><th>Code</th><th>Student</th><th>Issue Date</th><th>Due Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Mathematics Class 10</td><td>R.D. Sharma</td><td>LIB-001</td><td>Arjun Kumar</td><td>May 1</td><td>May 20</td><td><span class="badge-pill pill-green">Issued</span></td></tr>
+              <tr><td>Wings of Fire</td><td>A.P.J. Abdul Kalam</td><td>LIB-042</td><td>Priya Sharma</td><td>Apr 20</td><td>May 5</td><td><span class="badge-pill pill-red">Overdue</span></td></tr>
+              <tr><td>Science NCERT</td><td>NCERT</td><td>LIB-103</td><td>Vikram Singh</td><td>May 10</td><td>May 24</td><td><span class="badge-pill pill-green">Issued</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRANSPORT -->
+      <div class="erp-page" id="erp-page-transport">
+        <div class="section-hdr-erp"><h3>Transport Management</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('bus-form')">+ Add Bus</button></div>
+        <div id="bus-form" style="display:none" class="form-card-erp">
+          <h4>Add Bus Details</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Bus Number</label><input placeholder="TN-XX-XXXX"></div>
+            <div class="form-group-erp"><label>Driver Name</label><input placeholder="Driver name"></div>
+            <div class="form-group-erp"><label>Driver Mobile</label><input placeholder="Mobile"></div>
+            <div class="form-group-erp"><label>Route</label><input placeholder="Route areas"></div>
+          </div>
+          <button class="ebtn ebtn-primary" style="margin-top:14px" onclick="alert('Bus added!')">Save</button>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Bus No</th><th>Driver</th><th>Route</th><th>Students</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>TN-01-AB-1234</td><td>Murugan</td><td>Route 1 – North</td><td>42</td><td><span class="badge-pill pill-green">Active</span></td></tr>
+              <tr><td>TN-01-CD-5678</td><td>Selvam</td><td>Route 2 – South</td><td>38</td><td><span class="badge-pill pill-green">Active</span></td></tr>
+              <tr><td>TN-01-EF-9012</td><td>Rajan</td><td>Route 3 – West</td><td>45</td><td><span class="badge-pill pill-orange">Maintenance</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- HOSTEL -->
+      <div class="erp-page" id="erp-page-hostel">
+        <div class="section-hdr-erp"><h3>Hostel Management</h3></div>
+        <div class="stat-grid-erp">
+          <div class="stat-card-erp"><div class="sc-label">Total Rooms</div><div class="sc-value" style="color:var(--royal)">60</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Occupied</div><div class="sc-value" style="color:var(--gold)">48</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Vacant</div><div class="sc-value" style="color:var(--success)">12</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Warden</div><div class="sc-value" style="font-size:16px;line-height:2.5">Mr. Siva</div></div>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Room No</th><th>Type</th><th>Capacity</th><th>Occupied</th><th>Students</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>H-101</td><td>4-Sharing</td><td>4</td><td>4</td><td>Arjun, Vikram, Rahul, Arun</td><td><span class="badge-pill pill-red">Full</span></td></tr>
+              <tr><td>H-102</td><td>4-Sharing</td><td>4</td><td>3</td><td>Kiran, Deepak, Mohan</td><td><span class="badge-pill pill-orange">1 Vacant</span></td></tr>
+              <tr><td>H-201</td><td>2-Sharing</td><td>2</td><td>2</td><td>Priya, Kavya</td><td><span class="badge-pill pill-red">Full</span></td></tr>
+              <tr><td>H-202</td><td>2-Sharing</td><td>2</td><td>0</td><td>--</td><td><span class="badge-pill pill-green">Vacant</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COMMUNICATION -->
+      <div class="erp-page" id="erp-page-communication">
+        <div class="section-hdr-erp"><h3>Communication Module</h3></div>
+        <div class="two-col-erp">
+          <div class="form-card-erp">
+            <h4>📱 Send SMS / Email</h4>
+            <div class="form-group-erp" style="margin-bottom:12px"><label>Send To</label><select><option>All Parents</option><option>Class 10 Parents</option><option>All Teachers</option></select></div>
+            <div class="form-group-erp" style="margin-bottom:12px"><label>Channel</label>
+              <div style="display:flex;gap:12px;margin-top:6px">
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500"><input type="checkbox" checked> SMS</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500"><input type="checkbox" checked> Email</label>
+                <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500"><input type="checkbox"> WhatsApp</label>
+              </div>
+            </div>
+            <div class="form-group-erp" style="margin-bottom:12px"><label>Subject</label><input placeholder="Message subject"></div>
+            <div class="form-group-erp" style="margin-bottom:14px"><label>Message</label><textarea rows="5" placeholder="Type your message..."></textarea></div>
+            <button class="ebtn ebtn-primary" onclick="alert('Message sent!')">📤 Send Now</button>
+          </div>
+          <div class="form-card-erp">
+            <h4>📋 Sent Messages Log</h4>
+            <ul class="notice-list">
+              <li><span class="notice-dot" style="background:var(--success)"></span><div><div class="notice-title">Exam schedule sent to all parents</div><div class="notice-date">May 14 | SMS + Email | 1248 sent</div></div></li>
+              <li><span class="notice-dot" style="background:var(--royal)"></span><div><div class="notice-title">Absent students notified</div><div class="notice-date">May 15 | SMS | 75 sent</div></div></li>
+              <li><span class="notice-dot" style="background:var(--gold)"></span><div><div class="notice-title">Annual Day invitation</div><div class="notice-date">May 12 | Email | 1248 sent</div></div></li>
+              <li><span class="notice-dot" style="background:var(--danger)"></span><div><div class="notice-title">Fee reminder – pending students</div><div class="notice-date">May 10 | SMS | 142 sent</div></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENTS -->
+      <div class="erp-page" id="erp-page-events">
+        <div class="section-hdr-erp"><h3>Events & Notice Board</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('add-event')">+ Add Event</button></div>
+        <div id="add-event" style="display:none" class="form-card-erp">
+          <h4>Add Event / Notice</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Title</label><input placeholder="Event/Notice title"></div>
+            <div class="form-group-erp"><label>Type</label><select><option>School Event</option><option>Holiday</option><option>Exam Notice</option></select></div>
+            <div class="form-group-erp"><label>Date</label><input type="date"></div>
+            <div class="form-group-erp"><label>Visible To</label><select><option>All</option><option>Students</option><option>Parents</option></select></div>
+          </div>
+          <div class="form-group-erp" style="margin-top:12px"><label>Description</label><textarea rows="3" placeholder="Event details..."></textarea></div>
+          <button class="ebtn ebtn-primary" style="margin-top:14px" onclick="alert('Event added!')">Save Event</button>
+        </div>
+        <div class="event-cards-erp">
+          <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--danger)"></div><div class="event-body-erp"><div class="ev-title">📝 Final Exams</div><div class="ev-date">May 20 – June 2, 2025</div><div class="ev-desc">Annual examinations for all classes.</div></div></div>
+          <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--gold)"></div><div class="event-body-erp"><div class="ev-title">🎭 Annual Day</div><div class="ev-date">June 10, 2025</div><div class="ev-desc">Cultural programs & prize distribution at 5 PM.</div></div></div>
+          <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--success)"></div><div class="event-body-erp"><div class="ev-title">🏃 Sports Day</div><div class="ev-date">June 15, 2025</div><div class="ev-desc">Inter-house sports competition.</div></div></div>
+          <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--royal)"></div><div class="event-body-erp"><div class="ev-title">🏖️ Summer Vacation</div><div class="ev-date">May 20 – June 12, 2025</div><div class="ev-desc">School reopens June 13.</div></div></div>
+          <div class="event-card-erp"><div class="event-hdr-erp" style="background:#6b7a99"></div><div class="event-body-erp"><div class="ev-title">📚 Library Closure</div><div class="ev-date">May 18, 2025</div><div class="ev-desc">All issued books must be returned.</div></div></div>
+          <div class="event-card-erp"><div class="event-hdr-erp" style="background:var(--info)"></div><div class="event-body-erp"><div class="ev-title">👨‍👩‍👧 Parent Meeting</div><div class="ev-date">May 17, 2025</div><div class="ev-desc">Class 10 & 12 progress report discussion.</div></div></div>
+        </div>
+      </div>
+
+      <!-- PARENT PORTAL -->
+      <div class="erp-page" id="erp-page-parents">
+        <div class="section-hdr-erp"><h3>Parent Portal</h3></div>
+        <div class="form-card-erp" style="max-width:420px;margin-bottom:22px">
+          <h4>View Student Info</h4>
+          <div class="form-group-erp"><label>Admission Number</label><input placeholder="Enter MSS-XXX" id="parent-search"></div>
+          <button class="ebtn ebtn-primary" style="margin-top:12px" onclick="showParentData()">View Details</button>
+        </div>
+        <div id="parent-data" style="display:none">
+          <div class="two-col-erp">
+            <div class="form-card-erp">
+              <h4>Arjun Kumar – Class 10-A</h4>
+              <div style="margin-bottom:14px">
+                <div style="font-size:12px;color:#6b7a99;margin-bottom:4px">ATTENDANCE THIS MONTH</div>
+                <div style="display:flex;align-items:center;gap:10px"><div class="progress" style="flex:1"><div class="progress-fill" style="width:94%;background:var(--success)"></div></div><strong>94%</strong></div>
+              </div>
+              <div class="table-wrap-erp"><table><thead><tr><th>Subject</th><th>Internal</th><th>Semester</th><th>Grade</th></tr></thead><tbody>
+                <tr><td>Mathematics</td><td>42/50</td><td>88/100</td><td><span class="badge-pill pill-green">A+</span></td></tr>
+                <tr><td>Science</td><td>45/50</td><td>91/100</td><td><span class="badge-pill pill-green">A+</span></td></tr>
+                <tr><td>English</td><td>38/50</td><td>79/100</td><td><span class="badge-pill pill-blue">B+</span></td></tr>
+                <tr><td>Tamil</td><td>41/50</td><td>84/100</td><td><span class="badge-pill pill-green">A</span></td></tr>
+              </tbody></table></div>
+            </div>
+            <div class="form-card-erp">
+              <h4>Fees & Homework</h4>
+              <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--navy)">Fee Status</div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #eee"><span>Tuition Fees – Term 2</span><span class="badge-pill pill-green">Paid</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid #eee"><span>Transport Fees</span><span class="badge-pill pill-green">Paid</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 0;margin-bottom:16px"><span>Exam Fees</span><span class="badge-pill pill-red">Pending</span></div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--navy)">Pending Homework</div>
+              <ul class="notice-list">
+                <li><span class="notice-dot" style="background:var(--warning)"></span><div><div class="notice-title">Mathematics – Chapter 8 Exercises</div><div class="notice-date">Due: May 17</div></div></li>
+                <li><span class="notice-dot" style="background:var(--info)"></span><div><div class="notice-title">Science – Lab Report</div><div class="notice-date">Due: May 18</div></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOMEWORK -->
+      <div class="erp-page" id="erp-page-homework">
+        <div class="section-hdr-erp"><h3>Homework & Assignments</h3><button class="ebtn ebtn-primary" onclick="erpToggleForm('hw-form')">+ Add Assignment</button></div>
+        <div id="hw-form" style="display:none" class="form-card-erp">
+          <h4>New Assignment</h4>
+          <div class="form-grid-erp">
+            <div class="form-group-erp"><label>Class</label><select><option>Class 10-A</option></select></div>
+            <div class="form-group-erp"><label>Subject</label><select><option>Mathematics</option><option>Science</option><option>English</option></select></div>
+            <div class="form-group-erp"><label>Title</label><input placeholder="Assignment title"></div>
+            <div class="form-group-erp"><label>Due Date</label><input type="date"></div>
+          </div>
+          <div class="form-group-erp" style="margin-top:12px"><label>Description</label><textarea rows="3" placeholder="Instructions"></textarea></div>
+          <button class="ebtn ebtn-primary" style="margin-top:14px" onclick="alert('Assigned!')">Assign</button>
+        </div>
+        <div class="table-wrap-erp">
+          <table>
+            <thead><tr><th>Subject</th><th>Title</th><th>Class</th><th>Given Date</th><th>Due Date</th><th>Submitted</th><th>Max Marks</th></tr></thead>
+            <tbody>
+              <tr><td>Mathematics</td><td>Chapter 8 Exercises</td><td>10-A</td><td>May 14</td><td>May 17</td><td>28/35</td><td>20</td></tr>
+              <tr><td>Science</td><td>Lab Report – Osmosis</td><td>10-A</td><td>May 13</td><td>May 18</td><td>20/35</td><td>25</td></tr>
+              <tr><td>English</td><td>Essay – Environment</td><td>9-B</td><td>May 12</td><td>May 19</td><td>30/38</td><td>20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACCOUNTS -->
+      <div class="erp-page" id="erp-page-accounts">
+        <div class="section-hdr-erp"><h3>Accounts Management</h3></div>
+        <div class="stat-grid-erp">
+          <div class="stat-card-erp"><div class="sc-label">Total Income (May)</div><div class="sc-value" style="color:var(--success)">₹5.2L</div><div class="sc-change">Fees + Other</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Total Expenses</div><div class="sc-value" style="color:var(--danger)">₹2.8L</div><div class="sc-change">Salaries + Ops</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Net Balance</div><div class="sc-value" style="color:var(--royal)">₹2.4L</div><div class="sc-change">This month</div></div>
+          <div class="stat-card-erp"><div class="sc-label">Salary Paid</div><div class="sc-value" style="color:var(--gold)">₹1.9L</div><div class="sc-change">86 teachers</div></div>
+        </div>
+        <div class="two-col-erp">
+          <div class="form-card-erp">
+            <h4>Income Breakdown</h4>
+            <div class="table-wrap-erp"><table><thead><tr><th>Source</th><th>Amount</th><th>%</th></tr></thead><tbody>
+              <tr><td>Tuition Fees</td><td>₹3,20,000</td><td>61.5%</td></tr>
+              <tr><td>Hostel Fees</td><td>₹85,000</td><td>16.3%</td></tr>
+              <tr><td>Transport Fees</td><td>₹42,000</td><td>8.1%</td></tr>
+              <tr><td>Exam Fees</td><td>₹62,400</td><td>12%</td></tr>
+              <tr><td>Library Fine</td><td>₹1,420</td><td>0.3%</td></tr>
+              <tr><td style="font-weight:700">Total</td><td style="font-weight:700">₹5,10,820</td><td style="font-weight:700">100%</td></tr>
+            </tbody></table></div>
+          </div>
+          <div class="form-card-erp">
+            <h4>Expense Breakdown</h4>
+            <div class="table-wrap-erp"><table><thead><tr><th>Category</th><th>Amount</th><th>%</th></tr></thead><tbody>
+              <tr><td>Teacher Salaries</td><td>₹1,90,000</td><td>67.9%</td></tr>
+              <tr><td>Staff Salaries</td><td>₹42,000</td><td>15%</td></tr>
+              <tr><td>Utilities</td><td>₹18,000</td><td>6.4%</td></tr>
+              <tr><td>Maintenance</td><td>₹12,000</td><td>4.3%</td></tr>
+              <tr><td>Stationery</td><td>₹8,000</td><td>2.9%</td></tr>
+              <tr><td style="font-weight:700">Total</td><td style="font-weight:700">₹2,79,800</td><td style="font-weight:700">100%</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end erp-main -->
+  </div><!-- end erp-body -->
+
+  <!-- ERP Bottom Nav (mobile) -->
+  <div id="erp-bottom-nav">
+    <div class="bnav-item active" onclick="erpMob('dashboard',this)"><span class="bicon">🏠</span>Home</div>
+    <div class="bnav-item" onclick="erpMob('students',this)"><span class="bicon">🎓</span>Students</div>
+    <div class="bnav-item" onclick="erpMob('teachers',this)"><span class="bicon">👨‍🏫</span>Teachers</div>
+    <div class="bnav-item" onclick="erpMob('attendance',this)"><span class="bicon">📋</span>Attend.</div>
+    <div class="bnav-item" onclick="erpMob('fees',this)"><span class="bicon">💰</span>Fees</div>
+    <div class="bnav-item" onclick="erpMob('exams',this)"><span class="bicon">📝</span>Exams</div>
+    <div class="bnav-item" onclick="erpMob('timetable',this)"><span class="bicon">🗓️</span>Timetable</div>
+    <div class="bnav-item" onclick="erpMob('library',this)"><span class="bicon">📖</span>Library</div>
+    <div class="bnav-item" onclick="erpMob('transport',this)"><span class="bicon">🚌</span>Transport</div>
+    <div class="bnav-item" onclick="erpMob('hostel',this)"><span class="bicon">🏠</span>Hostel</div>
+    <div class="bnav-item" onclick="erpMob('communication',this)"><span class="bicon">📣</span>Comm.</div>
+    <div class="bnav-item" onclick="erpMob('events',this)"><span class="bicon">🎉</span>Events</div>
+    <div class="bnav-item" onclick="erpMob('parents',this)"><span class="bicon">👪</span>Parents</div>
+    <div class="bnav-item" onclick="erpMob('homework',this)"><span class="bicon">📄</span>H/W</div>
+    <div class="bnav-item" onclick="erpMob('accounts',this)"><span class="bicon">📊</span>Accounts</div>
+  </div>
+</div><!-- end erp-view -->
+
+<script>
+/* ---- NAVBAR ---- */
+const navbar = document.getElementById('navbar');
+const navLinksContainer = document.getElementById('navLinks');
+const hamburger = document.getElementById('hamburger');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 10));
+hamburger.addEventListener('click', () => navLinksContainer.classList.toggle('open'));
+function scrollTo(id) { event && event.preventDefault(); navLinksContainer.classList.remove('open'); document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+function scrollToSection(id) { event && event.preventDefault(); document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+/* active nav on scroll */
+const sections = ['home','about','facilities','gallery','admissions','staff','contact'];
+window.addEventListener('scroll', () => {
+  if (document.getElementById('erp-view').style.display === 'flex') return;
+  const scrollY = window.scrollY + 100;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.offsetTop <= scrollY && el.offsetTop + el.offsetHeight > scrollY) {
+      document.querySelectorAll('.nav-link:not(.nav-erp)').forEach(l => l.classList.remove('active'));
+      const link = document.querySelector('.nav-link[href="#'+id+'"]');
+      if (link) link.classList.add('active');
+    }
+  });
+});
+
+/* ---- GALLERY FILTER ---- */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.classList.toggle('hidden', filter !== 'all' && item.getAttribute('data-cat') !== filter);
+    });
+  });
+});
+
+/* ---- FORMS ---- */
+function submitEnquiry() {
+  const inputs = document.querySelectorAll('.enquiry-form .form-input');
+  let valid = true;
+  inputs.forEach(i => { if (!i.value.trim()) { i.style.borderColor='#e05252'; valid=false; } else { i.style.borderColor=''; } });
+  if (!valid) return showToast('Please fill in all fields.');
+  const s = document.getElementById('formSuccess');
+  s.style.display = 'block';
+  inputs.forEach(i => { i.value=''; i.style.borderColor=''; });
+  setTimeout(() => s.style.display='none', 5000);
+}
+function submitContact() {
+  const inputs = document.querySelectorAll('.contact-form .form-input');
+  let valid = true;
+  inputs.forEach(i => { if (!i.value.trim()) { i.style.borderColor='#e05252'; valid=false; } else { i.style.borderColor=''; } });
+  if (!valid) return showToast('Please fill in all fields.');
+  const s = document.getElementById('contactSuccess');
+  s.style.display = 'block';
+  inputs.forEach(i => { i.value=''; i.style.borderColor=''; });
+  setTimeout(() => s.style.display='none', 5000);
+}
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  Object.assign(t.style, {position:'fixed',bottom:'30px',left:'50%',transform:'translateX(-50%)',background:'#1a3a5c',color:'#fff',padding:'13px 26px',borderRadius:'50px',fontFamily:"'DM Sans',sans-serif",fontSize:'14px',fontWeight:'500',boxShadow:'0 8px 24px rgba(0,0,0,.25)',zIndex:'9999'});
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity .4s'; setTimeout(() => t.remove(), 400); }, 3000);
+}
+
+/* ---- COUNTER ANIMATION ---- */
+function animateCounter(el, target) {
+  let start = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = start;
+    if (start >= target) clearInterval(timer);
+  }, 20);
+}
+window.addEventListener('load', () => {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => animateCounter(el, parseInt(el.getAttribute('data-target'))));
+  buildAttChart();
+  /* Set today's date in attendance date input */
+  const d = document.getElementById('att-date');
+  if (d) d.valueAsDate = new Date();
+});
+
+/* =======================================
+   ATTENDANCE DATA
+   ======================================= */
+const attendanceStudents = [
+  { roll:'01', name:'Arjun Kumar',    parent:'Ravi Kumar',    phone:'9876543210', status:'present' },
+  { roll:'02', name:'Priya Sharma',   parent:'Suresh Sharma', phone:'9876543211', status:'present' },
+  { roll:'03', name:'Ravi Chandran',  parent:'Chandran S',    phone:'9876543212', status:'absent'  },
+  { roll:'04', name:'Kavya Reddy',    parent:'Anand Reddy',   phone:'9876543213', status:'present' },
+  { roll:'05', name:'Rahul Nair',     parent:'Saji Nair',     phone:'9876543214', status:'absent'  },
+  { roll:'06', name:'Meena Krishnan', parent:'Krishnan P',    phone:'9876543215', status:'present' },
+  { roll:'07', name:'Arun Prabhu',    parent:'Prabhu T',      phone:'9876543216', status:'od'      },
+  { roll:'08', name:'Deepika Nair',   parent:'Nair V',        phone:'9876543217', status:'od'      },
+  { roll:'09', name:'Kiran Raj',      parent:'Raj M',         phone:'9876543218', status:'present' },
+  { roll:'10', name:'Sunita Das',     parent:'Das R',         phone:'9876543219', status:'absent'  },
+];
+
+function buildAttendanceTable() {
+  const tbody = document.getElementById('att-student-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = attendanceStudents.map(s => `
+    <tr>
+      <td>${s.roll}</td>
+      <td>${s.name}</td>
+      <td>
+        <div class="att-radio-group">
+          <label class="att-radio present-radio">
+            <input type="radio" name="att_${s.roll}" value="present" ${s.status==='present'?'checked':''} onchange="updateAttStatus('${s.roll}','present')"> Present
+          </label>
+          <label class="att-radio absent-radio">
+            <input type="radio" name="att_${s.roll}" value="absent" ${s.status==='absent'?'checked':''} onchange="updateAttStatus('${s.roll}','absent')"> Absent
+          </label>
+          <label class="att-radio od-radio">
+            <input type="radio" name="att_${s.roll}" value="od" ${s.status==='od'?'checked':''} onchange="updateAttStatus('${s.roll}','od')"> On Duty
+          </label>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+  updateAttStats();
+}
+
+function updateAttStatus(roll, status) {
+  const s = attendanceStudents.find(x => x.roll === roll);
+  if (s) s.status = status;
+  updateAttStats();
+}
+
+function updateAttStats() {
+  const present = attendanceStudents.filter(s => s.status === 'present').length;
+  const absent  = attendanceStudents.filter(s => s.status === 'absent').length;
+  const od      = attendanceStudents.filter(s => s.status === 'od').length;
+  const total   = attendanceStudents.length;
+  const pct     = Math.round(((present + od) / total) * 100);
+  const g = id => document.getElementById(id);
+  if (g('att-stat-present')) g('att-stat-present').textContent = present;
+  if (g('att-stat-absent'))  g('att-stat-absent').textContent  = absent;
+  if (g('att-stat-od'))      g('att-stat-od').textContent      = od;
+  if (g('att-stat-total'))   g('att-stat-total').textContent   = total;
+  if (g('att-stat-pct'))     g('att-stat-pct').textContent     = pct + '% attendance';
+  buildAbsentPanel();
+}
+
+function buildAbsentPanel() {
+  const panel = document.getElementById('att-absent-panel');
+  if (!panel) return;
+  const absentList = attendanceStudents.filter(s => s.status === 'absent');
+  if (absentList.length === 0) {
+    panel.innerHTML = '<li style="padding:12px 0;color:var(--success);font-size:13px;font-weight:600">✅ No absent students today!</li>';
+    return;
+  }
+  panel.innerHTML = absentList.map(s => `
+    <li class="absent-student-item">
+      <div class="absent-info">
+        <div class="absent-name">${s.name} – Roll ${s.roll}</div>
+        <div class="absent-parent">Parent: ${s.parent} | 📱 ${s.phone}</div>
+      </div>
+      <button class="ebtn ebtn-whatsapp" onclick="sendWhatsApp('${s.phone}','${s.name}')">📲 WhatsApp</button>
+    </li>
+  `).join('');
+}
+
+function sendWhatsApp(phone, studentName) {
+  const today = new Date().toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
+  const msg = encodeURIComponent(
+    'Dear Parent,\n\nThis is to inform you that your ward *' + studentName + '* was marked *ABSENT* today (' + today + ') at Mahesh School.\n\nIf this is an error or you have informed the school, please ignore this message.\n\nFor queries, contact us at:\n📞 +91 44 2345 6789\n\nRegards,\nMahesh School, Chennai'
+  );
+  window.open('https://wa.me/91' + phone + '?text=' + msg, '_blank');
+}
+
+function sendAllAbsentWhatsApp() {
+  const absentList = attendanceStudents.filter(s => s.status === 'absent');
+  if (absentList.length === 0) return showToast('No absent students to notify!');
+  absentList.forEach((s, i) => setTimeout(() => sendWhatsApp(s.phone, s.name), i * 900));
+  showToast('Opening WhatsApp for ' + absentList.length + ' absent student(s)...');
+}
+
+function saveAttendance() {
+  const p = attendanceStudents.filter(s => s.status === 'present').length;
+  const a = attendanceStudents.filter(s => s.status === 'absent').length;
+  const o = attendanceStudents.filter(s => s.status === 'od').length;
+  showToast('✅ Saved! Present: ' + p + ' | Absent: ' + a + ' | On Duty: ' + o);
+}
+
+/* ---- ERP CORE ---- */
+const erpPageTitles = {
+  dashboard:'Dashboard',students:'Student Management',teachers:'Teacher Management',
+  attendance:'Attendance Management',fees:'Fees Management',exams:'Exam Management',
+  timetable:'Timetable',subjects:'Subject Management',library:'Library',
+  transport:'Transport',hostel:'Hostel',communication:'Communication',
+  events:'Events & Notices',parents:'Parent Portal',homework:'Homework',accounts:'Accounts'
+};
+let erpLoggedIn = false;
+
+function openERP() {
+  event && event.preventDefault();
+  document.getElementById('site-view').style.display = 'none';
+  document.getElementById('erp-view').style.display = 'flex';
+  document.getElementById('erp-view').style.flexDirection = 'column';
+  document.querySelector('.navbar').style.display = 'none';
+  if (erpLoggedIn) {
+    document.getElementById('erp-login').style.display = 'none';
+    document.getElementById('erp-sidebar').style.display = 'flex';
+    document.getElementById('erp-sidebar').style.flexDirection = 'column';
+    document.getElementById('erp-main').style.display = 'block';
+  } else {
+    document.getElementById('erp-login').style.display = 'flex';
+    document.getElementById('erp-sidebar').style.display = 'none';
+    document.getElementById('erp-main').style.display = 'none';
+  }
+}
+function showSite() {
+  document.getElementById('site-view').style.display = 'block';
+  document.getElementById('erp-view').style.display = 'none';
+  document.querySelector('.navbar').style.display = 'flex';
+}
+function setErpRole(el) {
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function doErpLogin() {
+  const u = document.getElementById('l-user').value;
+  const p = document.getElementById('l-pass').value;
+  if (!u || !p) return alert('Please enter credentials');
+  erpLoggedIn = true;
+  document.getElementById('erp-login').style.display = 'none';
+  document.getElementById('erp-sidebar').style.display = 'flex';
+  document.getElementById('erp-sidebar').style.flexDirection = 'column';
+  document.getElementById('erp-main').style.display = 'block';
+  buildAttChart();
+  buildAttendanceTable();
+}
+function showErpPage(id, el) {
+  document.querySelectorAll('.erp-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.erp-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('erp-page-'+id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('erp-topbar-title').textContent = erpPageTitles[id] || id;
+  closeErpSidebar();
+  document.getElementById('erp-main').scrollTop = 0;
+  if (id === 'attendance') buildAttendanceTable();
+}
+function erpMob(id, el) {
+  document.querySelectorAll('.erp-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('erp-page-'+id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('erp-topbar-title').textContent = erpPageTitles[id] || id;
+  document.getElementById('erp-main').scrollTop = 0;
+  if (id === 'attendance') buildAttendanceTable();
+}
+function erpToggleForm(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+function showErpReceipt() {
+  document.getElementById('erp-receipt-area').style.display = 'block';
+  erpToggleForm('add-fee-form');
+}
+function showParentData() { document.getElementById('parent-data').style.display = 'block'; }
+function toggleErpSidebar() {
+  document.getElementById('erp-sidebar').classList.toggle('open');
+  document.getElementById('erp-sidebar-overlay').classList.toggle('open');
+}
+function closeErpSidebar() {
+  document.getElementById('erp-sidebar').classList.remove('open');
+  document.getElementById('erp-sidebar-overlay').classList.remove('open');
+}
+function buildAttChart() {
+  const chart = document.getElementById('att-chart');
+  if (!chart) return;
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+  const vals   = [88,91,87,93,94,0,0,0];
+  chart.innerHTML = months.map((m,i) => {
+    const h = vals[i] ? (vals[i]-80)*7 : 0;
+    return '<div class="bar-wrap"><div class="bar-val">'+(vals[i]?vals[i]+'%':'')+'</div><div class="bar" style="height:'+h+'px;background:'+(i===4?'var(--gold)':'var(--royal)')+'"></div><div class="bar-lbl">'+m+'</div></div>';
+  }).join('');
+}
+</script>
+</body>
+</html>
